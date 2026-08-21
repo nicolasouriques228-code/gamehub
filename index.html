@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #0b0910;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* TOPO */
+
+        header {
+            height: 70px;
+            background: #110d18;
+            border-bottom: 1px solid #24182d;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 18px;
+
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .spider {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #8b2cff, #ff174f);
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .logo h1 {
+            font-size: 21px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #a855f7;
+        }
+
+        .profile {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #21172a;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        /* CONTEÚDO */
+
+        main {
+            max-width: 650px;
+            margin: auto;
+            padding: 20px 15px 90px;
+        }
+
+        .search {
+            background: #17121d;
+            border: 1px solid #2a2032;
+
+            height: 48px;
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .search span {
+            color: #888;
+            margin-right: 9px;
+        }
+
+        .search input {
+            background: transparent;
+            border: none;
+            outline: none;
+
+            color: white;
+
+            width: 100%;
+
+            font-size: 14px;
+        }
+
+        /* TÍTULO */
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 18px;
+        }
+
+        .section-title a {
+            color: #a855f7;
+            font-size: 13px;
+        }
+
+        /* JOGOS */
+
+        .games {
+            display: flex;
+            gap: 10px;
+
+            overflow-x: auto;
+
+            padding-bottom: 8px;
+
+            margin-bottom: 28px;
+        }
+
+        .game {
+            min-width: 105px;
+
+            background: #151019;
+
+            border: 1px solid #29202f;
+
+            padding: 13px;
+
+            border-radius: 14px;
+
+            text-align: center;
+        }
+
+        .game-icon {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .game-name {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* POST */
+
+        .post {
+            background: #141018;
+
+            border: 1px solid #28202e;
+
+            border-radius: 16px;
+
+            padding: 16px;
+
+            margin-bottom: 13px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+
+            border-radius: 50%;
+
+            background: linear-gradient(135deg, #7928ca, #ff174f);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-info strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .user-info small {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .game-tag {
+            display: inline-block;
+
+            background: #21172a;
+
+            color: #c084fc;
+
+            padding: 5px 8px;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            margin-bottom: 9px;
+        }
+
+        .post h3 {
+            font-size: 16px;
+
+            line-height: 1.35;
+
+            margin-bottom: 7px;
+        }
+
+        .post p {
+            color: #999;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-bottom: 15px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+
+            color: #888;
+
+            font-size: 13px;
+        }
+
+        .actions span {
+            cursor: pointer;
+        }
+
+        .actions span:hover {
+            color: #c084fc;
+        }
+
+        /* BOTÃO DE CRIAR */
+
+        .create {
+            position: fixed;
+
+            right: 20px;
+            bottom: 75px;
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 18px;
+
+            border: none;
+
+            background: linear-gradient(135deg, #8b2cff, #ff174f);
+
+            color: white;
+
+            font-size: 25px;
+
+            box-shadow: 0 8px 30px #0008;
+
+            cursor: pointer;
+        }
+
+        /* MENU INFERIOR */
+
+        nav {
+            position: fixed;
+
+            bottom: 0;
+            left: 0;
+            right: 0;
+
+            height: 62px;
+
+            background: #110d18;
+
+            border-top: 1px solid #24182d;
+
+            display: flex;
+
+            justify-content: space-around;
+
+            align-items: center;
+
+            z-index: 20;
+        }
+
+        nav div {
+            color: #777;
+
+            font-size: 11px;
+
+            text-align: center;
+        }
+
+        nav div:first-child {
+            color: #b65cff;
+        }
+
+        nav span {
+            display: block;
+
+            font-size: 20px;
+
+            margin-bottom: 2px;
+        }
+
+        @media (min-width: 700px) {
+
+            nav {
+                display: none;
+            }
+
+            .create {
+                right: calc(50% - 325px);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <div class="spider">🕷️</div>
+
+        <h1>Game<span>Hub</span></h1>
+
+    </div>
+
+    <div class="profile">
+        👤
+    </div>
+
+</header>
+
+
+<main>
+
+    <div class="search">
+
+        <span>🔍</span>
+
+        <input
+            type="text"
+            placeholder="Pesquisar jogos, posts ou pessoas..."
+        >
+
+    </div>
+
+
+    <div class="section-title">
+
+        <h2>🎮 Jogos populares</h2>
+
+        <a>Ver todos</a>
+
+    </div>
+
+
+    <div class="games">
+
+        <div class="game">
+            <div class="game-icon">⛏️</div>
+            <div class="game-name">Minecraft</div>
+        </div>
+
+        <div class="game">
+            <div class="game-icon">🎮</div>
+            <div class="game-name">Roblox</div>
+        </div>
+
+        <div class="game">
+            <div class="game-icon">⚡</div>
+            <div class="game-name">Pokémon</div>
+        </div>
+
+        <div class="game">
+            <div class="game-icon">🔫</div>
+            <div class="game-name">Fortnite</div>
+        </div>
+
+    </div>
+
+
+    <div class="section-title">
+
+        <h2>🔥 Em alta</h2>
+
+        <a>Ver mais</a>
+
+    </div>
+
+
+    <!-- POST 1 -->
+
+    <div class="post">
+
+        <div class="post-user">
+
+            <div class="avatar">
+                🎮
+            </div>
+
+            <div class="user-info">
+
+                <strong>LucasGamer</strong>
+
+                <small>há 12 minutos</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-tag">
+            Minecraft
+        </div>
+
+
+        <h3>
+            Qual foi a coisa mais rara que vocês já encontraram?
+        </h3>
+
+
+        <p>
+            Eu estava explorando uma caverna e encontrei uma parada
+            que nunca tinha visto antes. 😂
+        </p>
+
+
+        <div class="actions">
+
+            <span>❤️ 32</span>
+
+            <span>💬 14</span>
+
+            <span>↗️ Compartilhar</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- POST 2 -->
+
+    <div class="post">
+
+        <div class="post-user">
+
+            <div class="avatar">
+                🔥
+            </div>
+
+            <div class="user-info">
+
+                <strong>DarkPlayer</strong>
+
+                <small>há 27 minutos</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="game-tag">
+            Roblox
+        </div>
+
+
+        <h3>
+            Achei um jogo MUITO bom que quase ninguém conhece
+        </h3>
+
+
+        <p>
+            Sério, fiquei jogando por umas 3 horas e não esperava
+            que fosse tão bom.
+        </p>
+
+
+        <div class="actions">
+
+            <span>❤️ 57</span>
+
+            <span>💬 21</span>
+
+            <span>↗️ Compartilhar</span>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<button class="create">
+    +
+</button>
+
+
+<nav>
+
+    <div>
+        <span>🏠</span>
+        Início
+    </div>
+
+    <div>
+        <span>🔥</span>
+        Explorar
+    </div>
+
+    <div>
+        <span>➕</span>
+        Criar
+    </div>
+
+    <div>
+        <span>🔔</span>
+        Alertas
+    </div>
+
+    <div>
+        <span>👤</span>
+        Perfil
+    </div>
+
+</nav>
+
+</body>
+</html>
